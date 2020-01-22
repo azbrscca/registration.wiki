@@ -1,4 +1,4 @@
-## Email Reminders
+## Registration Open &amp; Close Email Reminders
 
 Under _Account_ then _Email Reminders_ individuals can select to be notified via email when an event recently opened for registration or is nearing the close of registration. These email are kicked off via a cron job (`crontab -e` to view).
 
