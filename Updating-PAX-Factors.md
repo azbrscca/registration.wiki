@@ -2,9 +2,11 @@
 
 Log in to the Ionos console, click _Hosting_, then click _Databases_. Open the _live registration database_ in PhpMyAdmin.
 
+Find the table `ax_scca_classes` and click on it, then click on SQL in the top nav header.
+
 _Query for the current active classes_
 ```
-SELECT `id` as `prev_id`, `name`, `initials`, `pax`, `type`, `date_effective` from `ax_scca_classes` where YEAR(`date_effective`) = 2019;
+SELECT `id` as `prev_id`, `name`, `initials`, `pax`, `type`, `date_effective` from `ax_scca_classes` where YEAR(`date_effective`) = YEAR(CURRENT_DATE);
 ```
 
 _Export results as SQL using Custom options_
