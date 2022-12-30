@@ -4,7 +4,7 @@ Log in to the Ionos console, click _Hosting_, then click _Databases_. Open the _
 
 Find the table `ax_scca_classes` and click on it, then click on SQL in the top nav header.
 
-_Query for the current active classes_
+_Query for the current active classes (assuming you run this in December)_
 ```
 SELECT `id` as `prev_id`, `name`, `initials`, `pax`, `type`, `date_effective` from `ax_scca_classes` where YEAR(`date_effective`) = YEAR(CURRENT_DATE);
 ```
@@ -20,9 +20,13 @@ _Open the exported SQL file and make manual edits_
 - If adding a new class, set the `prev_id` for the new class to be `0`. All this does is help move cars forward to their updated class when a user registers for a new event. It prevents users from having to manually update their dropdown.
 - Run the SQL!
 
-Once the insert is done, run this query as well to set the `date_created` field for the new classes:
+Once the insert is done, run this query as well to set the `date_created` field for the new classes (update the year!):
 ```
 UPDATE `ax_scca_classes` SET `date_created` = CURRENT_TIMESTAMP where YEAR(`date_effective`) = 2020;
+```
+Or alternatively (again assuming you run this in December):
+```
+UPDATE `ax_scca_classes` SET `date_created` = CURRENT_TIMESTAMP where YEAR(`date_effective`) = (YEAR(CURRENT_DATE)+1);
 ```
 
 ### Recommendations
