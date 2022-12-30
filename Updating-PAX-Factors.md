@@ -1,6 +1,6 @@
 ## Step-by-Step Guide to Updating PAX Factors in the Registration Database
 
-Log in to the 1and1 console, click _Hosting_, then click _Databases_. Open the _live registration database_ in PhpMyAdmin.
+Log in to the Ionos console, click _Hosting_, then click _Databases_. Open the _live registration database_ in PhpMyAdmin.
 
 _Query for the current active classes_
 ```
@@ -13,7 +13,7 @@ _Export results as SQL using Custom options_
 - Click _Go_ to export
 
 _Open the exported SQL file and make manual edits_
-- Find/replace all instances of `2019` with `2020` to update the `date_effective`. If classes were added mid-year, be sure to reset the `month` and `date` to `01` and `01`
+- Find/replace all instances of `2019` (expiring year) with `2020` (new year) to update the `date_effective`. If classes were added mid-year, be sure to reset the `month` and `date` to `01` and `01`
 - Manually update the PAX factors in the SQL
 - If adding a new class, set the `prev_id` for the new class to be `0`. All this does is help move cars forward to their updated class when a user registers for a new event. It prevents users from having to manually update their dropdown.
 - Run the SQL!
@@ -26,3 +26,4 @@ UPDATE `ax_scca_classes` SET `date_created` = CURRENT_TIMESTAMP where YEAR(`date
 ### Recommendations
 - PhpMyAdmin allows testing of a query before executing it. I definitely recommend this and tend to review the number of rows affected as a sanity check that the query is doing the right thing
 - Past database updates, for PAX factor updates and other modifications, are saved in the `db/updates` directory
+- I usually test drive this on the dev database first (you need this done in case you want to open test events on the dev site to play around with stuff)
